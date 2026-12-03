@@ -1,0 +1,26 @@
+# Never commit data. In a real project these hold PHI or client data.
+data/input/
+golden/
+outputs/
+
+# Generated
+reports/
+runs/logs/
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Claude Code local settings and session files
+.claude/settings.local.
+.claude/
+AGENTS.md
+CLAUDE.md
+
+# SAS working libraries and golden copies (regenerate or re-export)
+sas_lib/
+golden_sas/
+golden_pandas/

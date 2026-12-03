@@ -1,0 +1,13 @@
+outputs:
+  - name: hvldl_stays
+    keys: [BENE_ID, PRVDR_NUM, ELECTION_START]
+    float_tolerance: 0.0001
+    ignore_columns: []
+  - name: hvldl_provider
+    keys: [PRVDR_NUM]
+    float_tolerance: 0.0001
+    ignore_columns: []
+
+normalize:
+  blank_equals_null: true
+  bool_as_int: true

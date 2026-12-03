@@ -1,0 +1,95 @@
+{
+  "all_bugs": {
+    "status": "FAIL",
+    "rows_golden": 1518,
+    "rows_pyspark": 1799,
+    "rows_only_golden": 100,
+    "rows_only_pyspark": 381,
+    "stay_column_mismatches": {
+      "STAY_END": 248,
+      "N_CLAIMS": 248,
+      "DSCHRG_STUS_CD": 234,
+      "EXCL_REASON": 46,
+      "IN_DENOM": 41,
+      "DTC_SUCCESS": 88,
+      "FAIL_REASON": 79
+    },
+    "agencies_with_wrong_rate": 30,
+    "max_rate_error": 0.1663
+  },
+  "all_fixed": {
+    "status": "PASS",
+    "rows_golden": 1518,
+    "rows_pyspark": 1518,
+    "rows_only_golden": 0,
+    "rows_only_pyspark": 0,
+    "stay_column_mismatches": {},
+    "agencies_with_wrong_rate": 0,
+    "max_rate_error": 0.0
+  },
+  "only_B1": {
+    "description": "Stay grouping uses the old 2-day gap rule instead of 14 days",
+    "status": "FAIL",
+    "rows_golden": 1518,
+    "rows_pyspark": 1799,
+    "rows_only_golden": 100,
+    "rows_only_pyspark": 381,
+    "stay_column_mismatches": {
+      "STAY_END": 248,
+      "N_CLAIMS": 248,
+      "DSCHRG_STUS_CD": 234,
+      "EXCL_REASON": 25,
+      "IN_DENOM": 20,
+      "DTC_SUCCESS": 60,
+      "FAIL_REASON": 52
+    },
+    "agencies_with_wrong_rate": 30,
+    "max_rate_error": 0.0942
+  },
+  "only_B2": {
+    "description": "Follow-up window ends on day 30, not day 31 (off by one)",
+    "status": "FAIL",
+    "rows_golden": 1518,
+    "rows_pyspark": 1518,
+    "rows_only_golden": 0,
+    "rows_only_pyspark": 0,
+    "stay_column_mismatches": {
+      "EXCL_REASON": 1,
+      "IN_DENOM": 1,
+      "DTC_SUCCESS": 6,
+      "FAIL_REASON": 6
+    },
+    "agencies_with_wrong_rate": 5,
+    "max_rate_error": 0.0416
+  },
+  "only_B3": {
+    "description": "Death date read only from the discharge-year MBSF row",
+    "status": "FAIL",
+    "rows_golden": 1518,
+    "rows_pyspark": 1518,
+    "rows_only_golden": 0,
+    "rows_only_pyspark": 0,
+    "stay_column_mismatches": {
+      "DTC_SUCCESS": 5,
+      "FAIL_REASON": 5
+    },
+    "agencies_with_wrong_rate": 5,
+    "max_rate_error": 0.0357
+  },
+  "only_B4": {
+    "description": "Enrollment required after death (decedents excluded instead of failed)",
+    "status": "FAIL",
+    "rows_golden": 1518,
+    "rows_pyspark": 1518,
+    "rows_only_golden": 0,
+    "rows_only_pyspark": 0,
+    "stay_column_mismatches": {
+      "EXCL_REASON": 26,
+      "IN_DENOM": 26,
+      "DTC_SUCCESS": 26,
+      "FAIL_REASON": 26
+    },
+    "agencies_with_wrong_rate": 19,
+    "max_rate_error": 0.0547
+  }
+}

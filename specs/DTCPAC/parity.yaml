@@ -1,0 +1,13 @@
+outputs:
+  - name: dtcpac_stays
+    keys: [BENE_ID, PRVDR_NUM, STAY_START]
+    float_tolerance: 0.0001
+    ignore_columns: []
+  - name: dtcpac_provider
+    keys: [PRVDR_NUM]
+    float_tolerance: 0.0001
+    ignore_columns: []
+
+normalize:
+  blank_equals_null: true
+  bool_as_int: true

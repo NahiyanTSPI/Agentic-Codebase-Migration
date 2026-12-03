@@ -1,0 +1,11 @@
+# Parity test configuration for one program.
+# One entry per output table. Keys must uniquely identify a row.
+outputs:
+  - name: <output_name>          # file golden/<PID>/<output_name>.csv
+    keys: [<key_col>]
+    float_tolerance: 0.01        # absolute tolerance for numeric columns
+    ignore_columns: []           # e.g. run timestamps that will never match
+
+normalize:
+  blank_equals_null: true        # SAS character missing is a blank
+  bool_as_int: true              # treat true/false and 1/0 as equal
