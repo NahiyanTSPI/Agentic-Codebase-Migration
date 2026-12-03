@@ -1,0 +1,20 @@
+{"ts": "2026-12-03T16:20:23+00:00", "git_sha": "200890f", "program_id": "HVLDL", "step": "convert", "agent": "claude", "attempt": 1, "exit_code": 0, "seconds": 268.0, "log": "runs\\logs\\20261203-111555_HVLDL_convert_1.log"}
+{"ts": "2026-12-03T16:20:24+00:00", "git_sha": "200890f", "program_id": "HVLDL", "step": "parity", "attempt": 1, "result": "FAIL", "report": "reports/HVLDL/parity.json"}
+{"ts": "2026-12-03T16:21:11+00:00", "git_sha": "200890f", "program_id": "HVLDL", "step": "convert", "agent": "claude", "attempt": 2, "exit_code": 0, "seconds": 46.6, "log": "runs\\logs\\20261203-112024_HVLDL_convert_2.log"}
+{"ts": "2026-12-03T16:21:12+00:00", "git_sha": "200890f", "program_id": "HVLDL", "step": "parity", "attempt": 2, "result": "FAIL", "report": "reports/HVLDL/parity.json"}
+{"ts": "2026-12-03T16:23:35+00:00", "git_sha": "200890f", "program_id": "HVLDL", "step": "convert", "agent": "claude", "attempt": 3, "exit_code": 0, "seconds": 143.4, "log": "runs\\logs\\20261203-112112_HVLDL_convert_3.log"}
+{"ts": "2026-12-03T16:23:36+00:00", "git_sha": "200890f", "program_id": "HVLDL", "step": "parity", "attempt": 3, "result": "FAIL", "report": "reports/HVLDL/parity.json"}
+{"ts": "2026-12-03T16:58:02+00:00", "git_sha": "200890f", "program_id": "HVLDL", "step": "convert", "agent": "claude", "attempt": 1, "exit_code": 0, "seconds": 264.8, "log": "runs\\logs\\20261203-115337_HVLDL_convert_1.log"}
+{"ts": "2026-12-03T16:58:03+00:00", "git_sha": "200890f", "program_id": "HVLDL", "step": "parity", "attempt": 1, "result": "FAIL", "report": "reports/HVLDL/parity.json"}
+{"ts": "2026-12-03T16:58:45+00:00", "git_sha": "200890f", "program_id": "HVLDL", "step": "convert", "agent": "claude", "attempt": 2, "exit_code": 0, "seconds": 42.0, "log": "runs\\logs\\20261203-115803_HVLDL_convert_2.log"}
+{"ts": "2026-12-03T16:58:46+00:00", "git_sha": "200890f", "program_id": "HVLDL", "step": "parity", "attempt": 2, "result": "FAIL", "report": "reports/HVLDL/parity.json"}
+{"ts": "2026-12-03T16:59:40+00:00", "git_sha": "200890f", "program_id": "HVLDL", "step": "convert", "agent": "claude", "attempt": 3, "exit_code": 0, "seconds": 54.2, "log": "runs\\logs\\20261203-115846_HVLDL_convert_3.log"}
+{"ts": "2026-12-03T16:59:41+00:00", "git_sha": "200890f", "program_id": "HVLDL", "step": "parity", "attempt": 3, "result": "FAIL", "report": "reports/HVLDL/parity.json"}
+{"ts": "2026-12-03T17:17:45+00:00", "git_sha": "200890f", "program_id": "HVLDL", "step": "convert", "agent": "claude", "attempt": 1, "exit_code": 0, "seconds": 267.9, "log": "runs\\logs\\20261203-121317_HVLDL_convert_1.log"}
+{"ts": "2026-12-03T17:18:20+00:00", "git_sha": "200890f", "program_id": "HVLDL", "step": "parity", "attempt": 1, "result": "PASS", "report": "reports/HVLDL/parity.json"}
+{"ts": "2026-12-03T17:31:00+00:00", "git_sha": "200890f", "program_id": "DTCPAC", "step": "qa_review", "agent": "claude", "attempt": 1, "exit_code": 0, "seconds": 655.7, "log": "runs\\logs\\20261203-122004_DTCPAC_qa_review_1.log"}
+{"ts": "2026-12-03T17:31:40+00:00", "git_sha": "200890f", "program_id": "DTCPAC", "step": "qa_fixed_parity", "result": "PASS", "no_skill": true, "mode": "review"}
+{"ts": "2026-12-03T17:43:17+00:00", "git_sha": "200890f", "program_id": "DTCPAC", "step": "qa_review", "agent": "claude", "attempt": 1, "exit_code": 1, "seconds": 104.5, "log": "runs\\logs\\20261203-124132_DTCPAC_qa_review_1.log"}
+{"ts": "2026-12-03T17:43:17+00:00", "git_sha": "200890f", "program_id": "DTCPAC", "step": "qa_fixed_parity", "result": "NO_FIXED_COPY", "no_skill": false, "mode": "review"}
+{"ts": "2026-12-03T18:23:00+00:00", "git_sha": "200890f", "program_id": "DTCPAC", "step": "qa_review", "agent": "claude", "attempt": 1, "exit_code": 0, "seconds": 548.7, "log": "runs\\logs\\20261203-131351_DTCPAC_qa_review_1.log"}
+{"ts": "2026-12-03T18:23:40+00:00", "git_sha": "200890f", "program_id": "DTCPAC", "step": "qa_fixed_parity", "result": "PASS", "no_skill": false, "mode": "review"}

@@ -9,6 +9,7 @@ only this plumbing changes. See docs/BREAKDOWN.md, "Moving to Databricks".
 from __future__ import annotations
 
 import os
+import sys
 from pathlib import Path
 
 from pyspark.sql import DataFrame, SparkSession
@@ -43,6 +44,9 @@ def schema_from_header(path: Path) -> T.StructType:
 
 
 def get_spark(app: str = "sas-migration") -> SparkSession:
+    # Windows has no "python3"; default Spark's Python to the interpreter running this job.
+    os.environ.setdefault("PYSPARK_PYTHON", sys.executable)
+    os.environ.setdefault("PYSPARK_DRIVER_PYTHON", sys.executable)
     spark = (
         SparkSession.builder.master(os.environ.get("SPARK_MASTER", "local[*]"))
         .appName(app)

@@ -66,6 +66,11 @@ python tools/compare_golden.py --promote  # if PASS: SAS files become golden/
   character length truncating a value, or a date read as text.
 
 ## Troubleshooting
+- `ERROR: Create of library RAW failed` (then `Libref RAW is not assigned`
+  everywhere): `options dlcreatedir` creates only ONE folder level, and
+  `sas_lib/` does not exist yet. Create `sas_lib\raw` and `sas_lib\out` in the
+  repo folder once (`mkdir sas_lib\raw, sas_lib\out` in PowerShell), then
+  re-run.
 - `ERROR: Physical file does not exist`: check `&root`; the CSVs must be in
   `&root/data/input/`.
 - Dates show as numbers in the CSV: a FORMAT statement is missing; the

@@ -19,6 +19,7 @@ derby.log
 .claude/
 AGENTS.md
 CLAUDE.md
+resume_here.md
 
 # SAS working libraries and golden copies (regenerate or re-export)
 sas_lib/
