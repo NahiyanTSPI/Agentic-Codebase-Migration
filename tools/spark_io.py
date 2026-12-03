@@ -47,9 +47,12 @@ def get_spark(app: str = "sas-migration") -> SparkSession:
     # Windows has no "python3"; default Spark's Python to the interpreter running this job.
     os.environ.setdefault("PYSPARK_PYTHON", sys.executable)
     os.environ.setdefault("PYSPARK_DRIVER_PYTHON", sys.executable)
+    # Quiet Java startup logging (see tools/log4j2.properties).
+    log4j = (Path(__file__).resolve().parent / "log4j2.properties").as_uri()
     spark = (
         SparkSession.builder.master(os.environ.get("SPARK_MASTER", "local[*]"))
         .appName(app)
+        .config("spark.driver.extraJavaOptions", f"-Dlog4j2.configurationFile={log4j}")
         .config("spark.sql.shuffle.partitions", "4")
         .config("spark.sql.session.timeZone", "UTC")
         .config("spark.ui.enabled", "false")
@@ -57,7 +60,28 @@ def get_spark(app: str = "sas-migration") -> SparkSession:
         .getOrCreate()
     )
     spark.sparkContext.setLogLevel("ERROR")
+    _quiet_windows_exit()
     return spark
+
+
+def _quiet_windows_exit() -> None:
+    """On Windows, PySpark's exit handler runs `taskkill` on the Java process,
+    which has usually stopped already, so taskkill prints 'ERROR: The process
+    ... not found'. Keep the kill, hide only that command's output."""
+    if os.name != "nt":
+        return
+    import subprocess
+    from pyspark import java_gateway
+
+    real_popen = subprocess.Popen
+
+    def popen(cmd, *args, **kwargs):
+        if isinstance(cmd, list) and "taskkill" in cmd:
+            kwargs.setdefault("stdout", subprocess.DEVNULL)
+            kwargs.setdefault("stderr", subprocess.DEVNULL)
+        return real_popen(cmd, *args, **kwargs)
+
+    java_gateway.Popen = popen
 
 
 def read_raw(spark: SparkSession, name: str) -> DataFrame:
